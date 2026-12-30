@@ -29,8 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS_PATH = ROOT / "data" / "projectDocs.json"
 OUTPUT = ROOT / "public" / "john-biddulph-recent-projects-2026.pdf"
 
-# First 27 entries are featured products; remaining items are appendix experiments.
-FEATURED_COUNT = 27
+# First 31 entries are featured products; remaining items are appendix experiments.
+FEATURED_COUNT = 31
 
 INK = colors.HexColor("#111827")
 MUTED = colors.HexColor("#4b5563")

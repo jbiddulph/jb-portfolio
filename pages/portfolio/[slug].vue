@@ -207,7 +207,7 @@
           </div>
 
           <!-- Admin-only operational details -->
-          <div v-if="isAdmin" class="card border-brand/30 p-6">
+          <div v-if="isAdmin && project.id > 0" class="card border-brand/30 p-6">
             <div class="mb-4 flex items-start justify-between gap-3">
               <div>
                 <p class="eyebrow flex items-center gap-1.5">
@@ -441,7 +441,7 @@ useSeoMeta({
 })
 
 const fetchAdminInfo = async () => {
-  if (!isAdmin.value || !project.value) return
+  if (!isAdmin.value || !project.value || project.value.id < 0) return
   adminLoading.value = true
   adminError.value = null
   try {

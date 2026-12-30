@@ -1,5 +1,76 @@
 [
   {
+    "name": "Night Listener",
+    "period": "December 2026",
+    "url": "https://apps.apple.com/us/app/night-listener-sleep-recorder/id6845398774",
+    "stack": [
+      "iOS",
+      "iPadOS",
+      "Apple Weather"
+    ],
+    "summary": "An iPhone and iPad app that records short clips of snoring, sleep talking and other overnight sounds.",
+    "howItWorks": "Set the recording sensitivity before bed. In the morning, explore the timeline and play back individual sounds to hear what happened and when.",
+    "features": [
+      "Adjust recording sensitivity",
+      "Review snoring trends across nights",
+      "Dim the bedside clock and check the forecast"
+    ],
+    "staticId": -1
+  },
+  {
+    "name": "Stadium Destruction",
+    "period": "December 2026",
+    "url": "https://stadiumdestruction.vercel.app/",
+    "stack": [
+      "Three.js",
+      "Rapier",
+      "Supabase"
+    ],
+    "summary": "A 3D demolition game where every charge counts. Bring down football stadiums and escape before the countdown ends.",
+    "howItWorks": "Place a limited number of charges around the stands. Watch the structure collapse, then inspect the rubble to see where a different placement could improve your score.",
+    "features": [
+      "Progress through the stadium campaign",
+      "Replay a demolition in slow motion",
+      "Compare scores on the leaderboard"
+    ],
+    "staticId": -2
+  },
+  {
+    "name": "Wilson's Fire",
+    "period": "December 2026",
+    "url": "https://wilsonsfire.vercel.app/",
+    "stack": [
+      "Three.js",
+      "Supabase",
+      "WebGL"
+    ],
+    "summary": "A third-person shooter set in Brighton. Wilson has one life to get from the station to the Amex with evidence against a gang.",
+    "howItWorks": "Fight through Brighton, picking up weapons and managing ammunition as you make your way to a meeting under the stadium floodlights.",
+    "features": [
+      "Switch weapons and reload",
+      "Track health and score",
+      "Play with touch or desktop controls"
+    ],
+    "staticId": -3
+  },
+  {
+    "name": "Wilson's Bay",
+    "period": "December 2026",
+    "url": "https://wilsonsbay.vercel.app/",
+    "stack": [
+      "Browser game",
+      "Interactive fiction"
+    ],
+    "summary": "A coastal mystery set on New Year’s Eve in 1982. You wake up on the beach without Kit or the boat you took across the bay.",
+    "howItWorks": "Explore the shoreline and look for clues about the crossing. A family photograph offers a detail you can return to as the story unfolds.",
+    "features": [
+      "Examine the family photograph",
+      "Revisit chapters",
+      "Play with sound or in silence"
+    ],
+    "staticId": -4
+  },
+  {
     "name": "myGTAVI",
     "period": "October 2026",
     "url": "https://www.mygtavi.com/",

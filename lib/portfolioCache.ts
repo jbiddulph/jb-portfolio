@@ -1,3 +1,5 @@
+import docs from '../data/projectDocs.json'
+import { projectSlug, urlKey } from './portfolioSlug'
 import { prisma } from '~/lib/prisma'
 import { withPrismaRetry } from '~/lib/prismaRetry'
 import { PUBLIC_PORTFOLIO_SELECT } from '~/lib/portfolioFields'
@@ -12,6 +14,18 @@ export type PublicPortfolioRow = {
   project_tags: string | null
   live: true
 }
+
+// File-backed projects use negative IDs to avoid collisions with Prisma rows.
+const staticProjects: PublicPortfolioRow[] = docs.flatMap(doc => doc.staticId == null ? [] : [{
+  id: doc.staticId,
+  project_name: doc.name,
+  project_link: doc.url,
+  project_date: new Date('1 ' + doc.period + ' 00:00:00 UTC'),
+  project_description: doc.summary,
+  project_tags: doc.stack.join(', '),
+  project_image: null,
+  live: true as const
+}])
 
 const PUBLIC_LIVE_SELECT = { ...PUBLIC_PORTFOLIO_SELECT, live: true } as const
 
@@ -55,7 +69,11 @@ export const getLivePublicPortfolio = async (options?: { force?: boolean }) => {
   }
 
   inflight = fetchLivePortfolio()
-    .then((rows) => {
+    .then((records) => {
+      const additions = staticProjects.filter(entry => !records.some(item =>
+        projectSlug(item) === projectSlug(entry) || urlKey(item.project_link) === urlKey(entry.project_link)
+      ))
+      const rows = [...additions, ...records]
       cache = { rows, expiresAt: Date.now() + CACHE_TTL_MS }
       return rows
     })
