@@ -15,6 +15,7 @@
       "Review snoring trends across nights",
       "Dim the bedside clock and check the forecast"
     ],
+    "screenshot": "/img/night-listener.webp",
     "staticId": -1
   },
   {
@@ -33,6 +34,7 @@
       "Replay a demolition in slow motion",
       "Compare scores on the leaderboard"
     ],
+    "screenshot": "/img/stadium-destruction.webp",
     "staticId": -2
   },
   {
@@ -51,6 +53,7 @@
       "Track health and score",
       "Play with touch or desktop controls"
     ],
+    "screenshot": "/img/wilsons-fire.webp",
     "staticId": -3
   },
   {
@@ -68,6 +71,7 @@
       "Revisit chapters",
       "Play with sound or in silence"
     ],
+    "screenshot": "/img/wilsons-bay.webp",
     "staticId": -4
   },
   {

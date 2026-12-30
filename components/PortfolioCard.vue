@@ -14,7 +14,8 @@
         :alt="item.project_name"
         :priority="priority"
         :sizes="variant === 'row' ? 'xs:144px' : 'xs:100vw sm:50vw lg:33vw xxl:25vw'"
-        class="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+        class="h-full w-full"
+        :class="item.id < 0 ? 'object-contain bg-black' : 'object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]'"
       />
       <span
         v-if="variant === 'grid'"

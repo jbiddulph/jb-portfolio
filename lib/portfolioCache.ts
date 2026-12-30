@@ -23,7 +23,7 @@ const staticProjects: PublicPortfolioRow[] = docs.flatMap(doc => doc.staticId ==
   project_date: new Date('1 ' + doc.period + ' 00:00:00 UTC'),
   project_description: doc.summary,
   project_tags: doc.stack.join(', '),
-  project_image: null,
+  project_image: doc.screenshot ?? null,
   live: true as const
 }])
 

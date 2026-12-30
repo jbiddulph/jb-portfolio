@@ -69,7 +69,8 @@
                 :alt="project.project_name"
                 priority
                 sizes="xs:100vw lg:960px"
-                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]"
+                class="h-full w-full"
+              :class="project.id < 0 ? 'object-contain bg-black' : 'object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]'"
               />
             </a>
             <SmartImage
@@ -78,7 +79,8 @@
               :alt="project.project_name"
               priority
               sizes="xs:100vw lg:960px"
-              class="h-full w-full object-cover object-top"
+              class="h-full w-full"
+              :class="project.id < 0 ? 'object-contain bg-black' : 'object-cover object-top'"
             />
           </figure>
 
