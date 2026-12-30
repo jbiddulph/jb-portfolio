@@ -28,7 +28,7 @@
         </li>
       </FooterColumn>
 
-      <FooterColumn title="Elsewhere">
+      <FooterColumn v-if="externalLinks.length" title="Elsewhere">
         <li v-for="link in externalLinks" :key="link.href">
           <a :href="link.href" target="_blank" rel="noopener noreferrer" class="footer-link">
             {{ link.label }}
@@ -77,10 +77,7 @@ const exploreLinks = [
   { label: 'Blog', to: '/blog' }
 ]
 
-const externalLinks = computed(() => [
-  { label: 'Old Skool Vibe Dev', href: 'https://www.oldskoolvibe.dev/' },
-  ...navLinks.value.map((link) => ({ label: link.link_name, href: link.link_url }))
-])
+const externalLinks = computed(() => navLinks.value.map((link) => ({ label: link.link_name, href: link.link_url })))
 
 const FooterColumn = defineComponent({
   props: { title: { type: String, required: true } },

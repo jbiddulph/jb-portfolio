@@ -29,7 +29,7 @@
           </span>
           <span
             v-if="siteInfo?.site_slogan"
-            class="hidden truncate leading-tight text-muted sm:block text-[length:var(--fs-site-tagline-mobile)] md:text-[length:var(--fs-site-tagline)]"
+            class="hidden truncate leading-tight text-muted sm:block text-[length:min(0.6875rem,var(--fs-site-tagline-mobile))] md:text-[length:min(0.75rem,var(--fs-site-tagline))]"
           >
             {{ siteInfo.site_slogan }}
           </span>
@@ -173,10 +173,7 @@ const primaryLinks = [
   { label: 'CV', to: '/cv' }
 ]
 
-const externalLinks = computed(() => [
-  { label: 'Old Skool Vibe Dev', href: 'https://www.oldskoolvibe.dev/' },
-  ...navLinks.value.map((link) => ({ label: link.link_name, href: link.link_url }))
-])
+const externalLinks = computed(() => navLinks.value.map((link) => ({ label: link.link_name, href: link.link_url })))
 
 const initials = computed(() =>
   siteName.value

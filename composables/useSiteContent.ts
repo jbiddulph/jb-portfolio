@@ -49,7 +49,7 @@ export interface VideoItem {
   link?: string | null
 }
 
-const HIDDEN_NAV_LINK_NAMES = ['CV (PDF)', 'CV (DOC)']
+const HIDDEN_NAV_LINK_NAMES = ['cv (pdf)', 'cv (doc)', 'facebook', 'instagram', 'old skool vibe dev']
 
 /**
  * Builds a loader that runs during SSR (time-boxed, see utils/ssrLoad) and,
@@ -89,7 +89,10 @@ export const useSiteLinks = () => {
     links.value = response?.data || []
   }, loaded)
 
-  const navLinks = computed(() => links.value.filter((link) => !HIDDEN_NAV_LINK_NAMES.includes(link.link_name)))
+  const navLinks = computed(() => links.value.filter((link) =>
+    !HIDDEN_NAV_LINK_NAMES.includes(link.link_name.trim().toLowerCase()) &&
+    !/^(?:https?:\/\/)?(?:[\w-]+\.)*(?:facebook\.com|instagram\.com|oldskoolvibe\.dev)(?:[/?#]|$)/i.test(link.link_url.trim())
+  ))
 
   return { links, navLinks, loaded, load }
 }

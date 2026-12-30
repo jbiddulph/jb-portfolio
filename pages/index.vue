@@ -10,8 +10,8 @@
         :class="heroSplit ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center' : 'max-w-5xl'"
       >
         <div class="animate-fade-up">
-          <p class="eyebrow mb-5">{{ siteInfo?.site_slogan || 'Full Stack Engineer' }}</p>
-          <h1 class="display text-ink">
+          <p class="eyebrow mb-5 text-[0.6875rem]">{{ siteInfo?.site_slogan || 'Full Stack Engineer' }}</p>
+          <h1 class="display text-ink" :class="{ 'fluid-h1': pages?.home?.trim().toLowerCase() === 'full stack engineer' }">
             {{ pages?.home || 'Welcome to my portfolio' }}
           </h1>
           <div class="prose-theme lead mt-6 max-w-2xl" v-html="siteDescription" />
